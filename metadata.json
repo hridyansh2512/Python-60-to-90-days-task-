@@ -1,0 +1,6 @@
+{
+  "name": "AI Curriculum Task Reminder",
+  "description": "A personalized generative AI learning dashboard that schedules 60-90 day tech curricula (Python, Pandas, Django, Deep Learning) and guides progress with daily interactive tasks, questions, mini-projects, and an on-demand tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

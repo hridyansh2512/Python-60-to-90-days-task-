@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-caveat: "Caveat", cursive;
+  --font-space: "Space Grotesk", sans-serif;
+
+  /* Custom Warm Beige Palette */
+  --color-beige-50: #FAF6EE;
+  --color-beige-100: #F3EAD3;
+  --color-beige-200: #EADDB7;
+  --color-beige-300: #DDC892;
+  --color-beige-400: #CBAA64;
+  --color-beige-500: #B78D3B;
+  --color-beige-650: #936F2C;
+  
+  /* Custom Earthy Brown Palette */
+  --color-brown-50: #F7F4F0;
+  --color-brown-100: #EFEBE4;
+  --color-brown-200: #DFD5C6;
+  --color-brown-300: #C8B69E;
+  --color-brown-400: #AA9174;
+  --color-brown-500: #8C7256;
+  --color-brown-600: #715A42;
+  --color-brown-700: #574431;
+  --color-brown-800: #3E3022;
+  --color-brown-900: #2C2117;
+  --color-brown-950: #1D150E;
+}
+
+
+/* ==========================================
+   WARM BROWN & BEIGE COLOR SYSTEM COUPLING
+   ========================================== */
+
+#study-applet-root {
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), 
+              color 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light mode overrides (Cream, Beige, Coffee, Chestnut) */
+#study-applet-root:not(.dark-mode) {
+  background-color: #FAF6EE !important;
+  color: #2C2117 !important;
+}
+
+#study-applet-root:not(.dark-mode) header {
+  background-color: #F5EFEB !important;
+  border-color: #E6D8CE !important;
+}
+
+#study-applet-root:not(.dark-mode) .bg-white {
+  background-color: #FFFDF9 !important;
+  border-color: #E6D8CE !important;
+  color: #2C2117 !important;
+}
+
+#study-applet-root:not(.dark-mode) .bg-slate-50,
+#study-applet-root:not(.dark-mode) .bg-slate-100 {
+  background-color: #F4EBE2 !important;
+  border-color: #E6D8CE !important;
+  color: #2C2117 !important;
+}
+
+#study-applet-root:not(.dark-mode) .text-slate-900,
+#study-applet-root:not(.dark-mode) .text-slate-800,
+#study-applet-root:not(.dark-mode) .text-slate-705,
+#study-applet-root:not(.dark-mode) .text-indigo-950,
+#study-applet-root:not(.dark-mode) .text-slate-805 {
+  color: #2C2117 !important;
+}
+
+#study-applet-root:not(.dark-mode) .text-slate-500,
+#study-applet-root:not(.dark-mode) .text-slate-550,
+#study-applet-root:not(.dark-mode) .text-slate-600,
+#study-applet-root:not(.dark-mode) .text-slate-650 {
+  color: #574431 !important;
+}
+
+#study-applet-root:not(.dark-mode) .border-slate-200,
+#study-applet-root:not(.dark-mode) .border-slate-250,
+#study-applet-root:not(.dark-mode) .border-slate-100,
+#study-applet-root:not(.dark-mode) .border-slate-150,
+#study-applet-root:not(.dark-mode) .border-slate-205,
+#study-applet-root:not(.dark-mode) .border-slate-200\/60 {
+  border-color: #E6D8CE !important;
+}
+
+#study-applet-root:not(.dark-mode) select,
+#study-applet-root:not(.dark-mode) input,
+#study-applet-root:not(.dark-mode) textarea {
+  background-color: #FFFDF9 !important;
+  border-color: #E6D8CE !important;
+  color: #2C2117 !important;
+}
+
+#study-applet-root:not(.dark-mode) .hover\:bg-slate-50:hover,
+#study-applet-root:not(.dark-mode) .hover\:bg-slate-100:hover {
+  background-color: #EFE6DC !important;
+}
+
+
+/* Dark mode overrides (Rich Espresso, Dark Chocolate, Cocoa, Bronze Gold) */
+#study-applet-root.dark-mode {
+  background-color: #17110C !important;
+  color: #FAF4EB !important;
+}
+
+#study-applet-root.dark-mode header {
+  background-color: #211913 !important;
+  border-color: #31251C !important;
+}
+
+#study-applet-root.dark-mode .bg-white {
+  background-color: #211913 !important;
+  border-color: #31251C !important;
+  color: #FAF4EB !important;
+}
+
+#study-applet-root.dark-mode .bg-slate-50,
+#study-applet-root.dark-mode .bg-slate-100 {
+  background-color: #1A130E !important;
+  border-color: #31251C !important;
+  color: #FAF4EB !important;
+}
+
+#study-applet-root.dark-mode .text-slate-900,
+#study-applet-root.dark-mode .text-slate-800,
+#study-applet-root.dark-mode .text-slate-705,
+#study-applet-root.dark-mode .text-indigo-950,
+#study-applet-root.dark-mode .text-slate-805,
+#study-applet-root.dark-mode .text-slate-950 {
+  color: #FAF4EB !important;
+}
+
+#study-applet-root.dark-mode .text-slate-500,
+#study-applet-root.dark-mode .text-slate-550,
+#study-applet-root.dark-mode .text-slate-600,
+#study-applet-root.dark-mode .text-slate-650,
+#study-applet-root.dark-mode .text-slate-400 {
+  color: #C1B4A6 !important;
+}
+
+#study-applet-root.dark-mode .border-slate-200,
+#study-applet-root.dark-mode .border-slate-250,
+#study-applet-root.dark-mode .border-slate-100,
+#study-applet-root.dark-mode .border-slate-150,
+#study-applet-root.dark-mode .border-slate-205,
+#study-applet-root.dark-mode .border-slate-200\/60 {
+  border-color: #31251C !important;
+}
+
+#study-applet-root.dark-mode select,
+#study-applet-root.dark-mode input,
+#study-applet-root.dark-mode textarea {
+  background-color: #120D0A !important;
+  border-color: #31251C !important;
+  color: #FAF4EB !important;
+}
+
+#study-applet-root.dark-mode .hover\:bg-slate-50:hover,
+#study-applet-root.dark-mode .hover\:bg-slate-100:hover {
+  background-color: #2F231B !important;
+}
+
+#study-applet-root.dark-mode .hover\:bg-slate-50\/80:hover {
+  background-color: #2F231B/80 !important;
+}
+
+#study-applet-root.dark-mode ::placeholder {
+  color: #715E4C !important;
+}
+
+

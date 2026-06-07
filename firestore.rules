@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Global primitives
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    function incoming() { 
+      return request.resource.data; 
+    }
+    function existing() { 
+      return resource.data; 
+    }
+    function isSignedIn() { 
+      return request.auth != null; 
+    }
+    function isOwner(userId) { 
+      return isSignedIn() && request.auth.uid == userId; 
+    }
+
+    // User Profiles
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(userId) && isValidProfile(incoming());
+      allow update: if isOwner(userId) && isValidId(userId) && isValidProfile(incoming()) && (
+        incoming().diff(existing()).affectedKeys().hasAny(['displayName', 'photoURL', 'lastLogin'])
+      );
+      allow delete: if false; 
+    }
+
+    function isValidProfile(data) {
+      return data.keys().hasAll(['uid', 'email']) 
+        && data.uid == request.auth.uid 
+        && data.email is string 
+        && data.email.size() < 256
+        && (!data.keys().contains('displayName') || (data.displayName is string && data.displayName.size() <= 200))
+        && (!data.keys().contains('photoURL') || (data.photoURL is string && data.photoURL.size() <= 2000));
+    }
+
+    // Learning Progress
+    match /progress/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(userId) && isValidProgress(incoming());
+      allow update: if isOwner(userId) && isValidId(userId) && isValidProgress(incoming()) && (
+        incoming().diff(existing()).affectedKeys().hasAny(['currentDay', 'completedDays', 'level', 'hoursPerDay', 'learningFocus', 'topics', 'curriculum', 'dayTasksCache', 'evaluationsCache', 'codeSubmissionsCache', 'remindersEnabled', 'phoneNumber', 'updatedAt'])
+      );
+      allow delete: if false;
+    }
+
+    function isValidProgress(data) {
+      return data.keys().hasAll(['currentDay', 'totalDays', 'completedDays'])
+        && data.currentDay is int 
+        && data.totalDays is int
+        && data.completedDays is list
+        && data.completedDays.size() <= 100
+        && (!data.keys().contains('level') || (data.level is string && data.level.size() <= 32))
+        && (!data.keys().contains('hoursPerDay') || (data.hoursPerDay is int || data.hoursPerDay is float))
+        && (!data.keys().contains('learningFocus') || (data.learningFocus is string && data.learningFocus.size() <= 32))
+        && (!data.keys().contains('topics') || (data.topics is list && data.topics.size() <= 50))
+        && (!data.keys().contains('remindersEnabled') || (data.remindersEnabled is bool))
+        && (!data.keys().contains('phoneNumber') || (data.phoneNumber is string && data.phoneNumber.size() <= 32));
+    }
+  }
+}

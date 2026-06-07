@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information collected on login.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique Firebase user ID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "Full display name" },
+        "photoURL": { "type": "string", "description": "Profile picture URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the profile was created" },
+        "lastLogin": { "type": "string", "format": "date-time", "description": "Timestamp of the last login event" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Full learning curriculum and active study progress state.",
+      "type": "object",
+      "properties": {
+        "currentDay": { "type": "integer", "description": "Active day index" },
+        "totalDays": { "type": "integer", "description": "Total duration of curriculum" },
+        "completedDays": { "type": "array", "description": "Indices of finished study days" },
+        "level": { "type": "string", "description": "Skill level selection" },
+        "hoursPerDay": { "type": "number", "description": "Daily study commitment in hours" },
+        "learningFocus": { "type": "string", "description": "E.g., analytical vs practical focus" },
+        "topics": { "type": "array", "description": "Custom key concepts of interest" },
+        "curriculum": { "type": "object", "description": "Fully generated curriculum metadata (roadmap)" },
+        "dayTasksCache": { "type": "object", "description": "Cached lesson details and code templates" },
+        "evaluationsCache": { "type": "object", "description": "Cached grading feedback maps" },
+        "codeSubmissionsCache": { "type": "object", "description": "Saved script submissions, choices, and notes" },
+        "remindersEnabled": { "type": "boolean", "description": "Whether daily tasks notifications are enabled" },
+        "phoneNumber": { "type": "string", "description": "User mobile phone for text reminder routing" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last updated server timestamp" }
+      },
+      "required": ["currentDay", "totalDays", "completedDays"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Store individual student profile credentials."
+    },
+    "progress/{userId}": {
+      "schema": "UserProgress",
+      "description": "Store individual student learning curriculum and progress."
+    }
+  }
+}
